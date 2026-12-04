@@ -48,7 +48,7 @@ and the next stage starts on the same date.
 | [`mechanical/docs/`](mechanical/docs) | Mechanical calculations and the frame design |
 | [`mechanical/cad/`](mechanical/cad) | 3D CAD files: the main design files |
 | [`mechanical/drawings/`](mechanical/drawings) | Dimensioned fabrication drawings and cut lists |
-| [`mechanical/initial-visual-layout/`](mechanical/initial-visual-layout) | Early picture and 3D model of the drivetrain layout, kept for reference |
+| [`mechanical/initial-visual-layout/`](mechanical/initial-visual-layout) | Early picture of the drivetrain layout, kept for reference |
 | [`electrical/docs/`](electrical/docs) | Electrical design, power budget and block diagram |
 | [`electrical/schematics/`](electrical/schematics) | Schematics |
 | [`firmware/`](firmware) | Firmware for the two controllers |

@@ -43,8 +43,7 @@ tyres. With 40 mm tyres that is a track of 518.8 mm. The adopted track of about
 
 ![Initial visual layout of the drivetrain](../initial-visual-layout/drivetrain.png)
 
-This picture is the initial visual layout, made before the CAD work. A 3D version is in
-[`../initial-visual-layout/`](../initial-visual-layout). The CAD files in
+This picture is the initial visual layout, made before the CAD work. The CAD files in
 [`../cad/`](../cad) are the design.
 
 ### 3.1 Plan view
