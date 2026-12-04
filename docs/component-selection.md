@@ -4,7 +4,7 @@
 | --- | --- |
 | Project | Departmental Autonomous Delivery Rover |
 | Document | Component Selection Report and Bill of Materials |
-| Revision | 1.0 |
+| Revision | 1.1 |
 | Date | 2026-12-04 |
 | Requirements | [System Requirements Specification](system-requirements.md) |
 | Calculations | [Mechanical Design Calculations](../mechanical/docs/design-calculations.md), [Drivetrain Frame Design](../mechanical/docs/frame-design.md), [Electrical Design and Power Budget](../electrical/docs/electrical-design.md) |
@@ -24,6 +24,9 @@ calculations. Each item is kept, changed or removed, and missing items are added
 | Added | Wheel rims and 12 mm hex adapters for a 6 mm shaft | The list had tyres only |
 | Added | Second MP1584EN | Four regulated rails are needed |
 | Added | Fuse holders, emergency stop button, capacitor, two more MG996R servos | Needed by the electrical design |
+| Added | Three more HC-SR04 sensors and four bumper switches | Obstacle and contact detection |
+| Added | Second ESP32-S3-DevKitC-1 | One board does not have enough pins for every signal |
+| Added | USB-to-serial adapter for the BMS | Lets the Raspberry Pi read the battery state |
 | Added | Frame material and motor mounts | Not on the original list |
 
 ## 3. Drive motor
@@ -70,7 +73,8 @@ motors are being bought, with no spare.
 | Item | Quantity | Decision | Notes |
 | --- | --- | --- | --- |
 | 3S lithium-ion battery pack | 1 | Kept | Sized as 12 Ah. This gives 1.9 h of continuous driving |
-| DALY smart BMS, 60 A, common port | 1 | Kept | DALY sells this BMS in a lithium-ion 3S, 12 V, 60 A version, which is the one to order: it charges to 12.6 V, balances at about 100 mA and measures about 80 × 61 × 16 mm. The LiFePO4 version and versions for other cell counts are different products and will not work. Peak current is 39 A |
+| DALY smart BMS, 60 A, common port | 1 | Kept | DALY sells this BMS in a lithium-ion 3S, 12 V, 60 A version, which is the one to order: it charges to 12.6 V, balances at about 100 mA and measures about 80 × 61 × 16 mm. The LiFePO4 version and versions for other cell counts are different products and will not work. Peak current is 37 A |
+| USB-to-serial (UART) adapter for the DALY BMS | 1 | Added | Connects the BMS to the Raspberry Pi. DALY sells one for its BMS |
 | Battery isolator switch, 100 A | 1 | Kept | |
 | M6 power distribution bus bar, red and black | 1 each | Kept | Positive and negative bus |
 | 300 W, 20 A DC-DC buck converter | 1 | Kept, moved | Servo rail at 6.0 V, 7.5 A peak. It cannot supply the motors: a step-down converter cannot produce 12 V from a 3S battery |
@@ -85,17 +89,19 @@ motors are being bought, with no spare.
 | Item | Quantity | Decision | Notes |
 | --- | --- | --- | --- |
 | BTS7960 motor driver (IBT-2), 43 A | 4 | Kept | One for each motor. Rated far above the 7 A stall current |
-| ESP32-S3-DevKitC-1 | 1 | Kept | 23 pins used |
+| ESP32-S3-DevKitC-1 | 2 | Kept, quantity raised to 2 | Motion controller: motors, encoders, IMU and bumpers, 20 pins used. Sensor and cargo controller: ultrasonic sensors and servos, 11 pins used |
 | Raspberry Pi 4B, 4 GB, with microSD card | 1 | Added | Main computer for navigation |
 | LDROBOT D800 lidar | 1 | Kept | Powered and read through the Pi's USB port |
 | GY-521 MPU-6050 module | 1 | Kept | |
-| HC-SR04 ultrasonic sensor | 1 | Kept | Echo line needs a resistor divider |
+| HC-SR04 ultrasonic sensor | 4 | Kept, quantity raised to 4 | Three across the front and one at the rear |
+| Lever microswitch | 4 | Added | Two behind the front bumper and two behind the rear |
+| Bumper strip, front and rear | 2 | Added | Light aluminium or printed strip on a hinge or springs, made by the team |
+| Resistors, 1 kΩ and 2 kΩ | 4 each | Added | Dividers for the four HC-SR04 echo lines |
 | SIMCom A7670E breakout board with GPS | 1 | Kept | Needs a SIM card |
 | LTE antenna and GPS antenna | 1 each | Added | If not supplied with the board |
 | MG996R servo, standard 180° version | 3 | Kept, quantity raised to 3 | Cargo opening and locking mechanisms |
 | Fan for the Raspberry Pi, 5 V | 0 or 1 | Deferred | Not needed for the drivetrain. To be decided with the upper body |
 | Emergency stop push button, normally closed | 1 | Added | In the motor driver enable line |
-| Resistors, 1 kΩ and 2 kΩ | 1 each | Added | Divider for the HC-SR04 echo line |
 
 ### 4.4 Wiring and connectors
 
@@ -121,3 +127,4 @@ motors are being bought, with no spare.
 | Revision | Date | Change |
 | --- | --- | --- |
 | 1.0 | 2026-12-04 | First issue |
+| 1.1 | 2026-12-04 | Obstacle and contact sensors, a second ESP32-S3 and the BMS serial adapter added |

@@ -4,7 +4,7 @@
 | --- | --- |
 | Project | Departmental Autonomous Delivery Rover |
 | Document | System Requirements Specification |
-| Revision | 1.0 |
+| Revision | 1.1 |
 | Date | 2026-12-04 |
 | Phase covered | Semester 1: drivetrain |
 
@@ -55,6 +55,9 @@ Each requirement has an identifier and a verification method.
 | REQ-SYS-007 | The rover shall accelerate from rest to 0.6 m/s within 1.2 s on level ground (0.5 m/s²). | Test |
 | REQ-SYS-008 | The rover shall operate for at least 1.5 hours on one charge. The target is 2 hours. | Analysis, Test |
 | REQ-SYS-009 | The rover shall operate on paved roads and walkways. | Test |
+| REQ-SYS-010 | The rover shall drive forwards and in reverse under its own control. | Test |
+| REQ-SYS-011 | The rover shall detect an obstacle in its path, ahead when driving forwards and behind when reversing, and stop before touching it. | Test |
+| REQ-SYS-012 | The rover shall stop at once on contact with an obstacle at its front or rear, and shall not drive further in that direction until the contact is cleared. | Test |
 
 ## 5. Mechanical requirements
 
@@ -74,6 +77,7 @@ Each requirement has an identifier and a verification method.
 | REQ-MECH-012 | The ground clearance under the frame shall be at least 35 mm. | Inspection |
 | REQ-MECH-013 | The rover shall not tip over when stationary on a slope of 20° in any direction at full load. | Analysis, Test |
 | REQ-MECH-014 | The rover has no suspension. Wheel compliance is provided by the tyres only. | Inspection |
+| REQ-MECH-015 | The frame shall provide mountings for a bumper on its front and rear top cross rails. | Inspection |
 
 ## 6. Electrical requirements
 
@@ -91,6 +95,11 @@ Each requirement has an identifier and a verification method.
 | REQ-ELEC-010 | Regulated rails shall be provided at 5.1 V for the computer, 5.0 V for the controller and sensors, 6.0 V for the three MG996R servos and 5.0 V for the cellular and GPS board. | Test |
 | REQ-ELEC-011 | Each regulator shall be rated for at least the peak current of its rail. | Analysis |
 | REQ-ELEC-012 | The firmware shall detect a stalled motor and remove drive within one second. | Test |
+| REQ-ELEC-013 | Obstacle detection shall use four ultrasonic sensors: three across the front, facing ahead and to each front corner, and one at the rear. | Inspection |
+| REQ-ELEC-014 | Contact detection shall use a bumper with two switches at the front and another at the rear. | Inspection |
+| REQ-ELEC-015 | The bumpers shall be read by the ESP32-S3 that controls the motors, so that a stop does not depend on the Raspberry Pi. | Inspection |
+| REQ-ELEC-016 | The ultrasonic sensors and the cargo servos shall be handled by a second ESP32-S3. | Inspection |
+| REQ-ELEC-017 | The Raspberry Pi shall read the battery's state of charge, voltage, current and temperature from the BMS over a serial link. | Test |
 
 ## 7. Reservations for later phases
 
@@ -115,3 +124,4 @@ allowances are included in the mass budget and the power budget now.
 | Revision | Date | Change |
 | --- | --- | --- |
 | 1.0 | 2026-12-04 | First issue |
+| 1.1 | 2026-12-04 | Obstacle and contact detection added. Second ESP32-S3 added for the ultrasonic sensors and servos. Battery monitoring through the BMS added |

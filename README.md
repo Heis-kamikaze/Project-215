@@ -24,7 +24,8 @@ navigation.
 | Runtime | At least 1.5 hours |
 | Motors | DFRobot FIT0403, 12 V, with encoders |
 | Battery | 3S lithium-ion, 12 Ah |
-| Control | ESP32-S3 for the drivetrain, Raspberry Pi 4B for navigation |
+| Control | Two ESP32-S3 boards, one for the drivetrain and one for sensors and cargo, and a Raspberry Pi 4B for navigation |
+| Safety sensing | Lidar, four ultrasonic sensors, front and rear bumpers, emergency stop |
 
 ## Development stages
 
@@ -47,7 +48,7 @@ and the next stage starts on the same date.
 | [`mechanical/drawings/`](mechanical/drawings) | Dimensioned fabrication drawings and cut lists |
 | [`electrical/docs/`](electrical/docs) | Electrical design, power budget and block diagram |
 | [`electrical/schematics/`](electrical/schematics) | Schematics |
-| [`firmware/`](firmware) | ESP32-S3 drivetrain firmware |
+| [`firmware/`](firmware) | Firmware for the two controllers |
 
 Each discipline keeps its documents in its own `docs/` folder beside its design files. A
 folder is added for a subteam when its work starts: `navigation/`, `software/`,
@@ -66,8 +67,8 @@ Read them in this order. Each one builds on the one before.
 | [Electrical Block Diagram](electrical/docs/block-diagram.md) | How power and signals flow between the components |
 | [Component Selection Report](docs/component-selection.md) | Every component, with the reason it was kept, changed or added |
 
-All six are at revision 1.0. Open items are listed in section 8 of the requirements
-specification.
+Each document carries its own revision history. Open items are listed in section 8 of
+the requirements specification.
 
 The block diagrams are written in Mermaid. They render on GitHub, and in VS Code with a
 Mermaid preview extension.

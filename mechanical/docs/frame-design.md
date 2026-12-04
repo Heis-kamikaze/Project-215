@@ -4,7 +4,7 @@
 | --- | --- |
 | Project | Departmental Autonomous Delivery Rover |
 | Document | Drivetrain Frame Design |
-| Revision | 1.0 |
+| Revision | 1.1 |
 | Date | 2026-12-04 |
 | Requirements | [System Requirements Specification](../../docs/system-requirements.md) |
 | Calculations | [Mechanical Design Calculations](design-calculations.md) |
@@ -178,6 +178,7 @@ depend on the hex adapter and the rim and are to be confirmed in CAD.
 | Bay behind the centre cross rail | Motor drivers, bus bars, fuses, regulators |
 | Outer edges at each axle | Motors |
 | Top rails | Mounting points for the upper body, isolator switch and emergency stop button |
+| Front and rear top cross rails | Bumper mountings |
 
 Each bay is 225 mm long. Between the motors it is about 220 mm wide. Placing the battery
 ahead of the centre and the electronics behind it keeps the centre of gravity near the
@@ -186,6 +187,10 @@ middle of the wheelbase.
 Six mounting points for the upper body are planned: M5 threaded inserts in the top
 rails at the four corners and at the middle of each side. The positions are to be agreed
 with the upper body design (OI-03).
+
+Each bumper is a light strip across the full width, held off the cross rail on a hinge or
+springs, with a microswitch behind each end. Two M4 threaded inserts in the outer face of
+each cross rail, 100 mm in from each end, carry it.
 
 ## 7. Cut list
 
@@ -234,3 +239,4 @@ welds.
 | Revision | Date | Change |
 | --- | --- | --- |
 | 1.0 | 2026-12-04 | First issue |
+| 1.1 | 2026-12-04 | Bumper mountings added |
