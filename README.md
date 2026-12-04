@@ -47,10 +47,11 @@ and the next stage starts on the same date.
 | [`mechanical/drawings/`](mechanical/drawings) | Dimensioned fabrication drawings and cut lists |
 | [`electrical/docs/`](electrical/docs) | Electrical design, power budget and block diagram |
 | [`electrical/schematics/`](electrical/schematics) | Schematics |
+| [`firmware/`](firmware) | ESP32-S3 drivetrain firmware |
 
 Each discipline keeps its documents in its own `docs/` folder beside its design files. A
-folder is added for a subteam when its work starts: `firmware/`, `navigation/`,
-`software/`, `integration/` and `testing/` are expected.
+folder is added for a subteam when its work starts: `navigation/`, `software/`,
+`integration/` and `testing/` are expected.
 
 ## Documents
 
