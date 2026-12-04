@@ -41,10 +41,11 @@ tyres. With 40 mm tyres that is a track of 518.8 mm. The adopted track of about
 
 ## 3. Layout
 
-![Illustration of the drivetrain: two-layer frame, floor plate, motors, wheels, battery and motor drivers](images/drivetrain-layout.png)
+![Initial visual layout of the drivetrain](../initial-visual-layout/drivetrain.png)
 
-The illustration shows the arrangement only. The battery, the motor drivers and the wheel
-rims are simplified, and it is not a fabrication drawing.
+This picture is the initial visual layout, made before the CAD work. A 3D version is in
+[`../initial-visual-layout/`](../initial-visual-layout). The CAD files in
+[`../cad/`](../cad) are the design.
 
 ### 3.1 Plan view
 

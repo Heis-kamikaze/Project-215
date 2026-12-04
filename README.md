@@ -9,7 +9,9 @@ The project runs over two semesters. The first semester delivers a complete, dri
 drivetrain. The second adds the upper body, the cargo compartment and autonomous
 navigation.
 
-![Illustration of the drivetrain](mechanical/docs/images/drivetrain-layout.png)
+![Initial visual layout of the drivetrain](mechanical/initial-visual-layout/drivetrain.png)
+
+*Initial visual layout of the drivetrain. The CAD files in [`mechanical/cad/`](mechanical/cad) are the design.*
 
 ## The rover at a glance
 
@@ -44,8 +46,9 @@ and the next stage starts on the same date.
 | --- | --- |
 | [`docs/`](docs) | System-level documents that every subteam works from |
 | [`mechanical/docs/`](mechanical/docs) | Mechanical calculations and the frame design |
-| [`mechanical/cad/`](mechanical/cad) | 3D CAD files |
+| [`mechanical/cad/`](mechanical/cad) | 3D CAD files: the main design files |
 | [`mechanical/drawings/`](mechanical/drawings) | Dimensioned fabrication drawings and cut lists |
+| [`mechanical/initial-visual-layout/`](mechanical/initial-visual-layout) | Early picture and 3D model of the drivetrain layout, kept for reference |
 | [`electrical/docs/`](electrical/docs) | Electrical design, power budget and block diagram |
 | [`electrical/schematics/`](electrical/schematics) | Schematics |
 | [`firmware/`](firmware) | Firmware for the two controllers |
