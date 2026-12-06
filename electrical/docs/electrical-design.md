@@ -12,7 +12,7 @@
 ## 1. Scope
 
 This document defines the supply rails, lists the electrical loads, estimates the battery
-runtime, and sizes the fuses and wires. It starts from the team's initial rail plan and
+runtime, and sizes the fuses and wires. It starts from the initial rail plan and
 rearranges it. Motor currents are for the selected drive motor, the DFRobot FIT0403.
 
 ## 2. Summary of results

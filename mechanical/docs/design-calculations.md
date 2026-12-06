@@ -4,8 +4,8 @@
 | --- | --- |
 | Project | Departmental Autonomous Delivery Rover |
 | Document | Mechanical Design Calculations: drivetrain |
-| Revision | 1.0 |
-| Date | 2026-12-04 |
+| Revision | 1.1 |
+| Date | 2026-12-06 |
 | Requirements | [System Requirements Specification](../../docs/system-requirements.md) |
 | Related | [Drivetrain Frame Design](frame-design.md) |
 
@@ -22,18 +22,19 @@ drivetrain only.
 | Wheel speed at 0.6 m/s | 95.5 rpm | 4 |
 | Torque per wheel, level cruise | 0.11 N·m (1.1 kg·cm) | 5.1 |
 | Torque per wheel, steady climb of 10° | 0.49 N·m (5.0 kg·cm) | 5.1 |
-| Torque per wheel, pivot turn, 518.8 mm track | 1.13 N·m (11.5 kg·cm) | 5.2 |
-| Torque per wheel, pivot turn, 480 mm track | 1.21 N·m (12.4 kg·cm) | 5.2 |
+| Torque per wheel, pivot turn | 1.21 N·m (12.4 kg·cm) | 5.2 |
 | Selected motor | 12 V, 90:1, 122 rpm, 38 kg·cm stall (DFRobot FIT0403) | 6 |
 | JGB37-520, 1:90 | Marginal: turns at 89 % of stall torque | 6 |
-| Wheel overhang from the motor face | about 30 mm, giving a track of about 485 mm | 7 |
-| Ground clearance | 37 mm | 7 |
-| Rover mass without payload | 9.7 kg | 8 |
-| Total mass with 3 kg payload | 12.7 kg | 8 |
+| Wheel overhang from the motor face | about 30 mm, giving a track of about 480 mm | 7 |
+| Ground clearance | about 35 mm | 7 |
+| Motor bracket, 3 mm steel | 48 MPa, safety factor 5 | 7 |
+| Floor strip under a bracket | about 25 MPa | 7 |
+| Rover mass without payload | 9.8 kg | 8 |
+| Total mass with 3 kg payload | 12.8 kg | 8 |
 | Frame tube | 6061 aluminium, 25 × 25 × 2 mm. Safety factor 5.4 | 9 |
 | Tip-over angle | 31° or more with the centre of gravity below 250 mm | 10 |
 
-The team's target of 10 kg·cm per motor agrees with the pivot turn torque calculated
+The initial target of 10 kg·cm per motor agrees with the pivot turn torque calculated
 here.
 
 ## 3. Inputs and assumptions
@@ -48,11 +49,11 @@ here.
 | $a$ | Acceleration | 0.5 m/s² | REQ-SYS-007 |
 | $r$ | Wheel radius | 0.060 m | REQ-MECH-005 |
 | $L$ | Wheelbase | 0.300 m | REQ-MECH-003 |
-| $B$ | Track | about 0.485 m. Checked at 0.480 m and 0.5188 m | REQ-MECH-004 |
+| $B$ | Track | about 0.480 m | REQ-MECH-004 |
 | $V_{nom}$ | Nominal battery voltage | 11.1 V | REQ-ELEC-001 |
 
-The calculations use the 15 kg limit, not the expected mass of 12.7 kg, so the
-results carry a margin of about 18 % on load.
+The calculations use the 15 kg limit, not the expected mass of 12.8 kg, so the
+results carry a margin of about 17 % on load.
 
 ### 3.2 Assumptions
 
@@ -120,15 +121,14 @@ Adding rolling resistance, the torque per wheel is
 
 $$T_{pivot} = \left(\mu N \frac{L}{B} + C_{rr} N\right) r$$
 
-| Track $B$ | $F_x$ (N) | $T_{pivot}$ (N·m) | $T_{pivot}$ (kg·cm) |
-| --- | --- | --- | --- |
-| 518.8 mm | 17.0 | 1.13 | 11.5 |
-| 480 mm | 18.4 | 1.21 | 12.4 |
+With a track of 0.480 m:
+
+$$F_x = 0.8 \times 36.8 \times \frac{0.300}{0.480} = 18.4\ \text{N}$$
+
+$$T_{pivot} = (18.4 + 1.8) \times 0.060 = 1.21\ \text{N·m}\ (12.4\ \text{kg·cm})$$
 
 The pivot turn sets the peak torque. On a surface with more grip the torque rises in
-proportion: at $\mu = 1.0$ and a 480 mm track it is 1.49 N·m (15.2 kg·cm). The motor
-check in section 6 uses 1.21 N·m, the higher of the two design values. At the adopted
-track of about 485 mm the torque is 1.20 N·m, so the check is slightly conservative.
+proportion: at $\mu = 1.0$ it is 1.49 N·m (15.2 kg·cm).
 
 ## 6. Motor selection
 
@@ -155,7 +155,7 @@ All five are 12 V motors with a 37 mm gearbox, a 6 mm D-shaft and a quadrature e
 
 | Motor | No-load speed | Stall torque | Stall current | Price, each |
 | --- | --- | --- | --- | --- |
-| JGB37-520, 1:90 (team's supplier data) | 100 rpm | 15 kg·cm | 3.2 A | not confirmed |
+| JGB37-520, 1:90 (supplier data) | 100 rpm | 15 kg·cm | 3.2 A | not confirmed |
 | DFRobot FIT0403, 90:1 (model GB37Y3530-12V-90EN) | 122 rpm | 38 kg·cm | 7 A | US$29.00 |
 | Pololu 37D 70:1, item 4754 | 150 rpm | 27 kg·cm | 5.5 A | US$60.95 |
 | Pololu 37D 100:1, item 4755 | 100 rpm | 34 kg·cm | 5.5 A | US$60.95 |
@@ -188,18 +188,25 @@ used here and the rated torque figure is disregarded.
 
 **DFRobot FIT0403.** Selected. It meets every criterion, turns at about a third of its
 stall torque, and holds 0.6 m/s on the 10° slope. Its rated torque of 8.7 kg·cm is close
-to the team's 10 kg·cm target. The same motor is sold by other suppliers under the
+to the initial 10 kg·cm target. The same motor is sold by other suppliers under the
 model number GB37Y3530-12V-90EN.
 
 **Pololu 70:1.** The best documented option and the fastest, at twice the price. The
 manufacturer gives 10 kg·cm as its maximum recommended continuous load.
 
 The selected motor has the same 37 mm gearbox, 6 mm D-shaft and M3 mounting pattern
-as the JGB37-520, so the motor mounts and the 6 mm to 12 mm hex wheel adapters are
-unchanged. Its body is longer, about 70 mm from the gearbox face to the back of the
-encoder.
+as the JGB37-520, so it fits a standard bracket for 37 mm gear motors and the same 6 mm
+to 12 mm hex wheel adapters. Its body is longer, about 73 mm from the gearbox face to the
+back of the encoder.
 
 ## 7. Wheel mounting, track and ground clearance
+
+Each motor is carried by a bought L-bracket bolted through the floor plate, in the gap
+between the two bottom cross tubes at its axle. The arrangement is described in the
+[Drivetrain Frame Design](frame-design.md), section 4. Every check in this section uses
+the wheel load multiplied by the dynamic factor $k = 3$ (REQ-MECH-011):
+
+$$k N = 3 \times 36.8 = 110\ \text{N}$$
 
 ### 7.1 Shaft load
 
@@ -209,8 +216,7 @@ from the gearbox face, the overhang $d$:
 
 $$M = k N d \qquad \sigma = \frac{32 M}{\pi d_s^3}$$
 
-where $k = 3$ is the dynamic factor for bumps (REQ-MECH-011) and $d_s = 6$ mm is the
-shaft diameter.
+where $d_s = 6$ mm is the shaft diameter.
 
 | Overhang $d$ | Bending stress, static | Bending stress, dynamic |
 | --- | --- | --- |
@@ -218,50 +224,63 @@ shaft diameter.
 | 30 mm | 52 MPa | 156 MPa |
 | 47 mm | 81 MPa | 244 MPa |
 
+The wheel is mounted as close to the bracket as the tyre allows: 3 mm of bracket, a 7 mm
+gap and half of the 40 mm tyre, an overhang of 30 mm and a stress of 156 MPa.
+
 ### 7.2 Track
 
-The frame is 425 mm wide. The team's original overall width of 558.8 mm over the outer
-faces of 40 mm tyres is a track of 518.8 mm, which puts each wheel centre 47 mm outside
-the frame. At that overhang the dynamic stress is 244 MPa, a large share of the yield
-strength of an ordinary steel shaft, and the flat on the D-shaft reduces the section
-further. The wheel would also sit beyond the end of the motor shaft, carried only by a
-long adapter.
+The bracket face is level with the side of the 425 mm frame, so each wheel centre is
+27 mm outside the frame:
 
-Two arrangements resolve this:
+$$B = 425 + 2 \times (7 + 20) = 479\ \text{mm, about 480 mm}$$
 
-1. **Mount the wheel directly on the motor shaft, close to the gearbox.** With the motor
-   bolted to a mount plate on the side of the frame and a 12 mm hex adapter on the shaft,
-   the overhang is about 30 mm and the track is about 485 mm. The dynamic bending stress
-   is 156 MPa and the pivot turn torque is 1.20 N·m, which the selected motor meets
-   with margin.
-2. **Keep the 518.8 mm track** by setting each motor mount 17 mm further out on a
-   spacer, so that the motor moves out with the wheel and the overhang stays at 30 mm.
-
-Arrangement 1 is adopted. It needs no extra parts and no precision alignment. The frame
-keeps its 525 mm × 425 mm size; only the wheels move 17 mm closer to it on each side. The
-track is set by the motor and adapter dimensions and is to be confirmed in the CAD model
-once the parts are chosen.
+The overall width over the tyres is about 520 mm. The original overall width of
+558.8 mm, a track of 518.8 mm, would have put each wheel 47 mm from the gearbox face, with
+244 MPa in the shaft and the wheel sitting beyond the end of the motor shaft.
 
 ### 7.3 Ground clearance
 
-The wheel axis is 60 mm above the ground. The clearance under the frame is 60 mm less the
-height of the motor axis above the underside of the frame.
+The wheel axis is 60 mm above the ground, the floor plate is 2 mm thick, and the bracket
+holds the motor axis about 23 mm above the floor:
 
-| Motor axis height above frame underside | Ground clearance |
-| --- | --- |
-| 45 mm (mid-height of the 90 mm frame) | 15 mm |
-| 25 mm | 35 mm |
-| 20 mm | 40 mm |
+$$\text{ground clearance} = 60 - 2 - 23 = 35\ \text{mm}$$
 
-The motor is 37 mm in diameter, so its axis cannot be lower than about 20 mm above the
-underside without the motor becoming the lowest point. A clearance of 35 mm to 40 mm is
-the most this wheel size allows.
+The figure depends on the bracket bought, and REQ-MECH-012 allows down to 30 mm. The
+floor plate ends behind the front edge of the tyres, so on a ramp the front wheels reach
+the slope before the floor does. The steepest ramp the bumper clears is about 35°, and
+the rover can cross a crest of 26° without grounding between the axles.
 
-In the adopted layout the floor sheet is fixed under the bottom rails and the motor rests
-on it, which puts the axis 23 mm above the underside and gives 37 mm of clearance. With
-the sheet on top of the bottom rails the axis would be 45.5 mm up and the clearance
-14.5 mm, and the front of the frame would strike a ramp steeper than 7.6°. The layout and
-the ramp calculation are in the [Drivetrain Frame Design](frame-design.md), section 4.
+### 7.4 Bracket, bolts and floor
+
+**Bracket.** The wheel load acts 30 mm outside the bracket's face and bends the corner
+between the face and the base. For a steel bracket 46 mm wide and 3 mm thick:
+
+$$M = 110 \times 0.030 = 3.3\ \text{N·m} \qquad Z = \frac{46 \times 3^2}{6} = 69\ \text{mm}^3 \qquad \sigma = \frac{3\,300}{69} = 48\ \text{MPa}$$
+
+Against a yield strength of 250 MPa for mild steel this is a safety factor of 5.2. A
+stamped aluminium bracket of 2.5 mm has a section modulus of 48 mm³ and a weaker material,
+leaving about a third of that margin, so a steel or machined bracket is specified.
+
+**Bolts.** The same load tries to lever the bracket up about the inner edge of its base,
+60 mm from the wheel centre. With the two rows of bolts 18 mm and 6 mm from that edge,
+the outer row carries
+
+$$T = \frac{110 \times 60 \times 18}{18^2 + 6^2} = 330\ \text{N}$$
+
+which is 165 N for each of its two bolts. An M3 bolt of grade 8.8 holds about 2 900 N.
+
+**Floor.** The bracket stands on the strip of floor between the two axle tubes, which are
+55 mm apart. The wheel load pushes the bracket, and with it the floor, upwards against
+the underside of the tubes, so the rivets are not loaded by it. Half of the load goes to
+each tube through bolts 11.5 mm from the tube edge. Taking a strip 40 mm wide:
+
+$$M = 55 \times 11.5 = 630\ \text{N·mm} \qquad Z = \frac{40 \times 2^2}{6} = 27\ \text{mm}^3 \qquad \sigma = 24\ \text{MPa}$$
+
+**Rivets.** The rivets carry what hangs on the floor: the battery and electronics, about
+2.5 kg. With the dynamic factor that is 75 N shared by 45 rivets, under 2 N each.
+
+**Posts.** A post stands on the end of each axle tube, beside the bracket. Each carries
+about 55 N in compression over 184 mm² of tube, which is under 1 MPa.
 
 ## 8. Mass budget
 
@@ -271,30 +290,31 @@ be replaced by weighed values.
 
 | Item | Mass (kg) | Basis |
 | --- | --- | --- |
-| Frame tube, 3.68 m | 1.8 | 0.50 kg/m |
-| Floor sheet, 525 × 425 × 2 mm | 1.2 | Aluminium, 2 700 kg/m³ |
-| Motor mount plates, 4 off | 0.2 | 60 × 88 × 4 mm |
+| Frame tube, 4.68 m | 2.3 | 0.50 kg/m |
+| Floor plate, 405 × 425 × 2 mm | 0.9 | Aluminium, 2 700 kg/m³ |
+| Motor brackets, straps and fixings | 0.2 | Estimate |
 | Motors, 4 off | 0.8 | 205 g each, supplier data |
 | Wheels: tyres, rims and adapters, 4 off | 0.5 | Estimate |
 | Battery, 3S | 1.2 | Estimate |
 | Motor drivers, converters, switch, bus bars, wiring | 1.1 | Estimate |
 | Upper body, 3D printed | 2.0 | Estimate |
 | Raspberry Pi, lidar, cellular module, sensors, servos | 0.5 | Estimate |
-| Fasteners and brackets | 0.3 | Estimate |
-| **Rover without payload** | **9.7** | |
+| Fasteners and brackets for the upper body | 0.3 | Estimate |
+| **Rover without payload** | **9.8** | |
 | Payload | 3.0 | REQ-SYS-002 |
-| **Total** | **12.7** | Limit 15 kg, target 12 kg |
+| **Total** | **12.8** | Limit 15 kg, target 12 kg |
 
-The total is within the 15 kg limit with 2.3 kg in hand. It is 0.7 kg over the 12 kg
-target. The frame itself is 3.3 kg with its floor and motor mounts. The printed upper
-body is the most uncertain item and the best place to save mass: thin walls with ribs,
-and no more enclosed volume than the cargo needs.
+The total is within the 15 kg limit with 2.2 kg in hand. It is 0.8 kg over the 12 kg
+target. The frame itself is 3.4 kg with its floor and brackets. The printed upper body is
+the most uncertain item and the best place to save mass: thin walls with ribs, and no
+more enclosed volume than the cargo needs.
 
 ## 9. Frame tube check
 
 The check takes the worst case for a single member: the whole rover weight, multiplied by
 the dynamic factor of 3, applied as a point load at the middle of one 525 mm side rail
-supported at its ends.
+supported at its ends. In the real frame five posts hold each rail up, 80 mm to 110 mm
+apart, so this is well on the safe side.
 
 $$P = 3 W = 441\ \text{N} \qquad M = \frac{P l}{4} = \frac{441 \times 0.525}{4} = 57.9\ \text{N·m}$$
 
@@ -340,8 +360,27 @@ The requirement of 20° (REQ-MECH-013) is met as long as the centre of gravity i
 centre of gravity low. The cargo compartment should sit as low and as central as the
 upper body allows, and the centre of gravity should be kept below 250 mm.
 
-## 11. Revision history
+## 11. Changes to these calculations, and why
+
+This section records where an earlier version of this document was wrong or was
+overtaken, so that the same mistakes are not repeated.
+
+| What changed | What was wrong | How it showed up |
+| --- | --- | --- |
+| Motor check, section 6 | The first check used a supplier listing for a weaker version of the JGB37-520 (1:56 gearbox, 3 kg·cm stall torque) and concluded that the motor could not turn the rover at all | Rechecking against the supplier data for the 1:90 version, the one actually intended, which gives 15 kg·cm. With it the motor is marginal, not impossible. The decision to change the motor stood, but for the right reason |
+| Track and shaft load, section 7 | 558.8 mm was used as the track, giving a 67 mm overhang and 348 MPa in the shaft | Checking how the figure had been measured: it is the overall width over the tyres. The original layout was really 47 mm and 244 MPa |
+| Motor mount, section 7 | The check was for a welded plate held by its top edge: about 21 MPa against 110 MPa. It passed, and the design was still unsound | Modelling the frame in CAD showed that the floor beside each motor was unsupported and would deform, and planning the build showed that the plates could not be made accurately. The plate check was replaced by the bracket, bolt, floor, rivet and post checks in section 7.4 |
+| Ground clearance, section 7 | 37 mm with the welded plate | The bought bracket holds the motor about 2 mm higher: about 35 mm |
+
+Two lessons follow. Supplier figures for small motors vary widely between sellers, so a
+part is to be judged on the data for the exact item to be bought. And a stress check
+answers only the question it is asked: the welded plate passed a check that never asked
+whether it could be built. The reasoning behind the frame change is set out in the
+[Drivetrain Frame Design](frame-design.md), section 10.
+
+## 12. Revision history
 
 | Revision | Date | Change |
 | --- | --- | --- |
 | 1.0 | 2026-12-04 | First issue |
+| 1.1 | 2026-12-06 | Motor mounts changed to bought brackets on the floor between two bottom cross tubes. Track about 480 mm, ground clearance about 35 mm. Bracket, bolt, floor, rivet and post checks added. Mass budget updated from the new cut list. A record of corrections added as section 11 |

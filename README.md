@@ -13,13 +13,19 @@ navigation.
 
 *Initial visual layout of the drivetrain. The CAD files in [`mechanical/cad/`](mechanical/cad) are the design.*
 
+**[Open the 3D viewer](https://heis-kamikaze.github.io/Project-215/mechanical/3d-viewer/)** to turn the drivetrain
+round, take it apart and see how each part is fixed and what carries the load. **The viewer is
+for visual reference only: it is not the design, and the CAD files are.** The link works once GitHub Pages is switched on for this repository; until
+then, open [`mechanical/3d-viewer/index.html`](mechanical/3d-viewer/index.html) from a copy of
+the repository.
+
 ## The rover at a glance
 
 | | |
 | --- | --- |
 | Drive | Four-wheel drive, skid steer, one motor per wheel |
 | Frame | Welded 6061 aluminium tube, 525 × 425 × 90 mm |
-| Wheels | 120 mm diameter, 300 mm wheelbase, track about 485 mm |
+| Wheels | 120 mm diameter, 300 mm wheelbase, track about 480 mm, on bought motor brackets |
 | Mass | 15 kg limit including a 3 kg payload |
 | Speed | 0.6 m/s |
 | Slope | 10° |
@@ -49,6 +55,7 @@ and the next stage starts on the same date.
 | [`mechanical/cad/`](mechanical/cad) | 3D CAD files: the main design files |
 | [`mechanical/drawings/`](mechanical/drawings) | Dimensioned fabrication drawings and cut lists |
 | [`mechanical/initial-visual-layout/`](mechanical/initial-visual-layout) | Early picture of the drivetrain layout, kept for reference |
+| [`mechanical/3d-viewer/`](mechanical/3d-viewer) | Interactive 3D model of the drivetrain for visual reference: assembled, exploded and load path views |
 | [`electrical/docs/`](electrical/docs) | Electrical design, power budget and block diagram |
 | [`electrical/schematics/`](electrical/schematics) | Schematics |
 | [`firmware/`](firmware) | Firmware for the two controllers |

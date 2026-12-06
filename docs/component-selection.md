@@ -4,14 +4,14 @@
 | --- | --- |
 | Project | Departmental Autonomous Delivery Rover |
 | Document | Component Selection Report and Bill of Materials |
-| Revision | 1.1 |
-| Date | 2026-12-04 |
+| Revision | 1.2 |
+| Date | 2026-12-06 |
 | Requirements | [System Requirements Specification](system-requirements.md) |
 | Calculations | [Mechanical Design Calculations](../mechanical/docs/design-calculations.md), [Drivetrain Frame Design](../mechanical/docs/frame-design.md), [Electrical Design and Power Budget](../electrical/docs/electrical-design.md) |
 
 ## 1. Scope
 
-This report reviews the team's component list against the requirements and the
+This report reviews the initial component list against the requirements and the
 calculations. Each item is kept, changed or removed, and missing items are added.
 
 ## 2. Summary of changes
@@ -27,7 +27,8 @@ calculations. Each item is kept, changed or removed, and missing items are added
 | Added | Three more HC-SR04 sensors and four bumper switches | Obstacle and contact detection |
 | Added | Second ESP32-S3-DevKitC-1 | One board does not have enough pins for every signal |
 | Added | USB-to-serial adapter for the BMS | Lets the Raspberry Pi read the battery state |
-| Added | Frame material and motor mounts | Not on the original list |
+| Added | Frame material and fixings | Not on the original list |
+| Changed | Motor mounts: custom welded plates replaced by bought brackets, with straps and pads | The design review showed that the floor under the motors would deform and that accurately drilled plates could not be made with the tools available. See the Drivetrain Frame Design, section 10 |
 
 ## 3. Drive motor
 
@@ -64,9 +65,16 @@ motors are being bought, with no spare.
 | RED SPIDER 1.9 in off-road tyres | 4 | Kept | 120 mm outside diameter. These tyres are made for model cars of 2 kg to 4 kg. Fit firm foam inserts so that they do not flatten under 15 kg |
 | 1.9 in wheel rims with 12 mm hex fitting | 4 | Added | To suit the tyres |
 | 12 mm hex wheel adapter for 6 mm shaft | 4 | Added | Couples the rim to the motor shaft |
-| Motor mount plate, aluminium, 60 × 88 × 4 mm | 4 | Added | Welded to the frame. Drilled to the motor's M3 mounting pattern |
-| 6061 aluminium square tube, 25 × 25 × 2 mm | one 6 m length | Added | Frame. 3.68 m is used; see the cut list in the Drivetrain Frame Design |
-| Aluminium sheet, 2 mm | 525 × 425 mm | Added | Frame floor |
+| L-bracket for 37 mm gear motors | 4 | Added | Bought, not made. Steel of 2.5 mm or more, or machined aluminium; thin stamped aluminium brackets bend. No more than 50 mm wide, with the motor axis no more than 28 mm above the underside of the base. Pololu item 1995 (machined, US$12.95 each) is one example; item 1084 (stamped pair, US$11.95) is the lighter kind to avoid |
+| M3 × 10 bolt, washer and nyloc nut | 16 | Added | Brackets to the floor plate |
+| Conduit saddle clip for 38 mm, or cable ties | 4 | Added | Strap over the back of each motor |
+| Rubber pad, about 25 × 25 × 4.5 mm | 4 | Added | Under each motor, below its strap |
+| Blind rivet, 4 mm, grip 3 mm to 5 mm | 50 | Added | Floor plate to the bottom cross tubes |
+| M5 threaded insert | 6 | Added | Upper body to the top side rails |
+| M4 threaded insert | 4 | Added | Bumpers to the front and back top cross rails |
+| Thread-locking fluid, medium strength | 1 bottle | Added | Motor screws and the hex adapter grub screws |
+| 6061 aluminium square tube, 25 × 25 × 2 mm | one 6 m length | Added | Frame. 4.68 m is used; see the cut list in the Drivetrain Frame Design |
+| Aluminium sheet, 2 mm | 405 × 425 mm | Added | Floor plate |
 
 ### 4.2 Power
 
@@ -95,7 +103,7 @@ motors are being bought, with no spare.
 | GY-521 MPU-6050 module | 1 | Kept | |
 | HC-SR04 ultrasonic sensor | 4 | Kept, quantity raised to 4 | Three across the front and one at the rear |
 | Lever microswitch | 4 | Added | Two behind the front bumper and two behind the rear |
-| Bumper strip, front and rear | 2 | Added | Light aluminium or printed strip on a hinge or springs, made by the team |
+| Bumper strip, front and rear | 2 | Added | Light aluminium or printed strip on a hinge or springs, made in the workshop |
 | Resistors, 1 kΩ and 2 kΩ | 4 each | Added | Dividers for the four HC-SR04 echo lines |
 | SIMCom A7670E breakout board with GPS | 1 | Kept | Needs a SIM card |
 | LTE antenna and GPS antenna | 1 each | Added | If not supplied with the board |
@@ -121,6 +129,7 @@ motors are being bought, with no spare.
 | Item | Reference |
 | --- | --- |
 | Confirm the supplier and delivered price of the drive motors | OI-02 |
+| Buy the motor brackets and measure them before the bottom cross tubes are welded in | OI-02 |
 
 ## 6. Revision history
 
@@ -128,3 +137,4 @@ motors are being bought, with no spare.
 | --- | --- | --- |
 | 1.0 | 2026-12-04 | First issue |
 | 1.1 | 2026-12-04 | Obstacle and contact sensors, a second ESP32-S3 and the BMS serial adapter added |
+| 1.2 | 2026-12-06 | Welded motor mount plates replaced by bought brackets. Straps, pads, bolts, rivets, threaded inserts and thread-locker added. Tube and floor sizes updated from the new cut list |

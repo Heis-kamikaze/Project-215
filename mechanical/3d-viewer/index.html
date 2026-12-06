@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drivetrain 3D viewer · Delivery rover</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="title">
+    <h1>Delivery rover drivetrain</h1>
+    <p>Interactive 3D reference: assembled, exploded and load path views</p>
+  </div>
+  <p class="notice"><strong>Visual reference only.</strong> Sizes and positions follow the frame design document, but shapes are simplified. The CAD files in <code>mechanical/cad/</code> are the design.</p>
+</header>
+
+<main>
+  <section id="stage" aria-label="3D view of the drivetrain">
+    <div id="tags"></div>
+    <div id="tip" hidden></div>
+    <div id="fallback" hidden>
+      <p><strong>This browser could not start the 3D view.</strong></p>
+      <p>It needs WebGL. Try a current version of Chrome, Edge or Firefox with hardware acceleration switched on.</p>
+    </div>
+
+    <div class="bar bar-top">
+      <div class="seg" role="group" aria-label="Camera view">
+        <button type="button" data-view="iso" class="on">3D</button>
+        <button type="button" data-view="front">Front</button>
+        <button type="button" data-view="side">Side</button>
+        <button type="button" data-view="top">Top</button>
+        <button type="button" data-view="under">Underside</button>
+      </div>
+      <div class="seg" role="group" aria-label="Overlays">
+        <button type="button" data-toggle="labels" aria-pressed="false">Labels</button>
+        <button type="button" data-toggle="dims" aria-pressed="false">Dimensions</button>
+        <button type="button" data-toggle="cut" aria-pressed="false">Cut-away</button>
+        <button type="button" data-toggle="load" aria-pressed="false">Load path</button>
+      </div>
+    </div>
+
+    <div class="bar bar-bottom">
+      <label for="explode">Assembled</label>
+      <input id="explode" type="range" min="0" max="100" value="0" step="1" aria-label="Exploded view amount">
+      <span>Exploded</span>
+      <button type="button" id="reset">Reset</button>
+    </div>
+    <p class="hint">Drag to rotate · scroll to zoom · right-drag to pan · hover a part to see how it is fixed · click it for the details</p>
+  </section>
+
+  <aside id="side">
+    <nav class="tabs" role="tablist">
+      <button type="button" role="tab" data-tab="parts" aria-selected="true">Parts</button>
+      <button type="button" role="tab" data-tab="load" aria-selected="false">Load path</button>
+      <button type="button" role="tab" data-tab="about" aria-selected="false">About</button>
+    </nav>
+
+    <div class="panel" id="panel-parts">
+      <div id="card" class="card empty">
+        <p class="muted">Hover a part in the model to see how it is fixed. Click it, or pick it from the list below, for its material, size, fixings and what it carries.</p>
+      </div>
+      <div id="list"></div>
+    </div>
+
+    <div class="panel" id="panel-load" hidden>
+      <h2>Where the weight goes</h2>
+      <p>The rover has no suspension, so every bump goes straight from a wheel into the frame. These are the parts that carry it, in order, with the stress in each on a hard bump.</p>
+      <button type="button" class="primary" id="loadBtn">Show the load path in the model</button>
+      <ol id="steps"></ol>
+      <h3>Why it does not deform</h3>
+      <table class="facts">
+        <thead><tr><th>Part</th><th>Stress on a hard bump</th><th>Limit</th><th>Margin</th></tr></thead>
+        <tbody>
+          <tr><td>Motor shaft</td><td>156 MPa</td><td>Steel shaft</td><td>Within</td></tr>
+          <tr><td>Bracket corner, 3 mm steel</td><td>48 MPa</td><td>250 MPa</td><td>5×</td></tr>
+          <tr><td>Bracket bolts, each</td><td>165 N</td><td>2 900 N</td><td>17×</td></tr>
+          <tr><td>Floor strip between the tubes</td><td>25 MPa</td><td>100 MPa or more</td><td>4× or more</td></tr>
+          <tr><td>Posts</td><td>under 1 MPa</td><td>110 MPa at a weld</td><td>Over 100×</td></tr>
+          <tr><td>Top side rail, worst case</td><td>44 MPa</td><td>240 MPa</td><td>5.4×</td></tr>
+        </tbody>
+      </table>
+      <p class="muted">"Hard bump" means three times the standing wheel load at the full 15 kg. The figures are from the Mechanical Design Calculations.</p>
+      <h3>Parts that carry no wheel load</h3>
+      <p>The middle bottom tube, the battery, the electronics, the bumpers and the sensors. In load path view they are shown faint.</p>
+    </div>
+
+    <div class="panel" id="panel-about" hidden>
+      <h2>About this viewer</h2>
+      <p>It shows how the drivetrain goes together: which part sits where, what fixes it, and which parts carry the rover's weight. It is built from the dimensions in the <a href="https://github.com/Heis-kamikaze/Project-215/blob/main/mechanical/docs/frame-design.md">Drivetrain Frame Design</a>.</p>
+      <h3>What is exact</h3>
+      <ul>
+        <li>The frame: every tube length, position and height.</li>
+        <li>The wheelbase, wheel size, motor position and ground clearance.</li>
+        <li>The size and position of each electronic module, from its published dimensions.</li>
+      </ul>
+      <h3>What is simplified</h3>
+      <ul>
+        <li>Welds are not drawn. Tubes simply meet.</li>
+        <li>Components on the circuit boards are indicative.</li>
+        <li>Wiring routes are indicative, and the wiring is hidden in the exploded view.</li>
+        <li>Parts marked <span class="flag">to confirm</span> are drawn at typical sizes until the real part is measured.</li>
+      </ul>
+      <h3>Controls</h3>
+      <ul>
+        <li><strong>Exploded view:</strong> drag the slider at the bottom. Parts move apart along the direction they are assembled.</li>
+        <li><strong>Cut-away:</strong> slices the model through the front axle so that you can see inside a motor mount.</li>
+        <li><strong>Load path:</strong> highlights the parts that carry the wheel load and numbers them in order.</li>
+        <li><strong>Dimensions:</strong> shows the main sizes in millimetres.</li>
+        <li>Untick a group in the parts list to hide it.</li>
+      </ul>
+      <h3>Changing it</h3>
+      <p>Every dimension and every description is in <code>js/parts.js</code>. Geometry is in <code>js/model.js</code>.</p>
+      <p class="muted">3D rendering by three.js, MIT licence.</p>
+    </div>
+  </aside>
+</main>
+
+<script src="lib/three.min.js"></script>
+<script src="lib/OrbitControls.js"></script>
+<script src="js/parts.js"></script>
+<script src="js/model.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
