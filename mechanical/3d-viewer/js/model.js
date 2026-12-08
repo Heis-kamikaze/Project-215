@@ -117,7 +117,12 @@
     var tubeNames = ['rear axle, outer', 'rear axle, inner', 'middle', 'front axle, inner', 'front axle, outer'];
 
     /* ================================================================ frame */
-    part('floor', '', [0, 0, 0], function (g) { g.add(box(-D.floorLength / 2, D.floorLength / 2, -W2, W2, 0, FT, SHEET)); });
+    part('floor', '', [0, 0, 0], function (g) {
+      g.add(box(-D.floorLength / 2, D.floorLength / 2, -W2, W2, 0, FT, SHEET));
+      [[20, 196], [94, 110], [-20, 196], [-94, 110], [150, 120], [-150, 120]].forEach(function (p) { [-1, 1].forEach(function (q) {   // drain holes
+        var h = new T.Mesh(new T.CircleGeometry(3, 16), mat(0x101216, { rough: 1 })); h.position.set(p[0], q * p[1], FT + 0.15); g.add(h);
+      }); });
+    });
 
     D.bottomTubeX.forEach(function (x, i) {
       part('bottomCrossTube', tubeNames[i], [0, 0, 60], function (g) { var t = sqTube(D.frameWidth, 'y', ALU); t.position.set(x, 0, zBot); g.add(t); });
@@ -246,7 +251,8 @@
 
     /* ================================================================ power */
     part('battery', '', [0, 0, 45], function (g) {
-      var c = sub(g, 22, 0, FT), wrap = mat(0x1d5fd0, { rough: 0.5 }), j, k;
+      var c = sub(g, 22, 0, FT + 5), wrap = mat(0x1d5fd0, { rough: 0.5 }), j, k;      // on pads, 5 mm clear of the floor
+      c.add(box(4, 16, -34, 34, -5, 0, RUBBER)); c.add(box(51, 63, -34, 34, -5, 0, RUBBER));
       for (j = 0; j < 4; j++) for (k = 0; k < 3; k++) {
         var y = (j - 1.5) * 18.5, z = 9.3 + k * 18.5;
         c.add(cyl([1, y, z], [66, y, z], 9.15, wrap, 22));
@@ -266,7 +272,8 @@
       c.add(box(8, 20, 37.8, 41, 44, 50, WHITE));                                      // balance connector
     });
     part('bms', '', [0, 0, 38], function (g) {
-      var c = sub(g, 22, 50, FT);
+      var c = sub(g, 22, 50, FT + 5);
+      c.add(box(4, 14, 6, 74, -5, 0, RUBBER)); c.add(box(47, 57, 6, 74, -5, 0, RUBBER));
       c.add(box(0, 61, 0, 80, 0, 12, mat(0x16181d, { rough: 0.75 })));
       c.add(box(5, 56, 7, 73, 12, 14, mat(0xaeb3bc, { metal: 0.7, rough: 0.4 })));
       c.add(box(46, 58, 2, 8, 12, 16, WHITE));                                         // balance lead socket
@@ -322,19 +329,12 @@
     });
     [[-88, RED, 'positive'], [-44, BLACK, 'negative']].forEach(function (b) {
       part('busBar', b[2], [0, 0, 38], function (g) {
-        var c = sub(g, b[0], -48, FT);
+        var c = sub(g, b[0], -48, FT + 5);
+        c.add(box(2, 20, 4, 16, -5, 0, RUBBER)); c.add(box(2, 20, 80, 92, -5, 0, RUBBER));
         c.add(box(0, 22, 0, 96, 0, 8, b[1]));
         c.add(box(6, 16, 5, 91, 8, 10.5, BRASS));
         for (var k = 0; k < 5; k++) { var y = 12 + k * 18; c.add(hex([11, y, 10.5], [11, y, 15.5], 5.8, STEEL)); c.add(cyl([11, y, 10.5], [11, y, 19.5], 3, BRASS, 12)); }
       });
-    });
-    // The isolator and the emergency stop face sideways from the right top side rail, between
-    // the wheels: the upper body covers the top of the frame. Built facing outwards along local +y.
-    part('isolator', '', [0, -110, 160], function (g) {
-      var c = sub(g, 45, -W2, zTop, Math.PI);
-      c.add(box(-25, 25, 0, 3, -27.5, 12.5, DARKSTEEL));                               // plate on the rail's outer face
-      c.add(cyl([0, 3, -7.5], [0, 17, -7.5], 19, BLACK, 32));
-      c.add(cyl([0, 17, -7.5], [0, 27, -7.5], 11, RED, 24)); c.add(box(-17, 17, 27, 38, -11.5, -3.5, RED));
     });
     part('wiring', '', [0, 0, 0], function (g) {
       var HV = 2.7, LV = 1.5, rw = mat(0xc62828, { rough: 0.7 }), bw = mat(0x1d1f24, { rough: 0.7 });
@@ -400,27 +400,6 @@
           [-9, 0, 9].forEach(function (q) { g.add(box(lo(3, 7), hi(3, 7), y + q - 1.2, y + q + 1.2, 64, 68, BRASS)); });
         });
       });
-    });
-    function sonar(g, x, y, rotZ) {
-      var c = sub(g, x, y, D.frameHeight, rotZ);
-      c.add(box(-10, 10, -14, 3, 0, 2, ALU)); c.add(box(-10, 10, -3.6, -1.6, 2, 9, ALU));           // bracket
-      c.add(box(-22.5, 22.5, -1.6, 0, 4, 24, PCB_BLUE));
-      [-13, 13].forEach(function (q) {
-        c.add(cyl([q, 0, 14], [q, 12, 14], 8, mat(0xd2d5da, { metal: 0.6, rough: 0.4 }), 28));
-        c.add(cyl([q, 12, 14], [q, 12.2, 14], 6.6, mat(0x2a2c31, { rough: 0.9 }), 24));
-      });
-      c.add(box(-5.5, 5.5, 0, 3.6, 19.5, 23, STEEL));                                    // crystal
-      c.add(box(-5.1, 5.1, -4.1, -1.6, 4.5, 7, BLACK));
-      [-3.81, -1.27, 1.27, 3.81].forEach(function (q) { c.add(cyl([q, -10, 5.7], [q, -4.1, 5.7], 0.35, BRASS, 6)); });
-    }
-    [[250, 0, -Math.PI / 2, 'front, facing ahead'], [246, 200, -Math.PI / 4, 'front left corner'], [246, -200, -3 * Math.PI / 4, 'front right corner'], [-250, 0, Math.PI / 2, 'rear']].forEach(function (u) {
-      part('ultrasonic', u[3], [u[0] > 0 ? 60 : -60, u[1] > 0 ? 50 : u[1] < 0 ? -50 : 0, 250], function (g) { sonar(g, u[0], u[1], u[2]); });
-    });
-    part('estop', '', [0, -110, 160], function (g) {
-      var c = sub(g, -45, -W2, zTop, Math.PI);
-      c.add(box(-20, 20, 0, 3, -27.5, 12.5, DARKSTEEL)); c.add(box(-16, 16, 3, 20, -23.5, 8.5, YELLOW));
-      c.add(cyl([0, 20, -7.5], [0, 27, -7.5], 11, BLACK, 24));
-      var cap = lathe([[0, 27], [20, 27], [20, 31], [14, 38], [0, 39.5]], RED, 32); cap.position.z = -7.5; c.add(cap);
     });
 
     return { root: root, instances: instances };

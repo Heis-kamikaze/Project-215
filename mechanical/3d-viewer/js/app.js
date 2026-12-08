@@ -138,7 +138,7 @@
 
   // part labels: one for each kind of part that is worth naming on screen
   var NAMED = ['topSideRail', 'topCrossRail', 'post', 'bottomCrossTube', 'floor', 'bracket', 'motor', 'hexAdapter', 'wheel', 'strap',
-    'battery', 'bms', 'fuseBlock', 'busBar', 'conv20', 'driver', 'bumper', 'ultrasonic', 'estop', 'isolator'];
+    'battery', 'bms', 'fuseBlock', 'busBar', 'conv20', 'driver', 'bumper'];
   NAMED.forEach(function (id) {
     var inst = instances.filter(function (i) { return i.partId === id; })[0];
     if (!inst) return;

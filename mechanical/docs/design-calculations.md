@@ -4,8 +4,8 @@
 | --- | --- |
 | Project | Departmental Autonomous Delivery Rover |
 | Document | Mechanical Design Calculations: drivetrain |
-| Revision | 1.1 |
-| Date | 2026-12-06 |
+| Revision | 1.2 |
+| Date | 2026-12-08 |
 | Requirements | [System Requirements Specification](../../docs/system-requirements.md) |
 | Related | [Drivetrain Frame Design](frame-design.md) |
 
@@ -29,8 +29,8 @@ drivetrain only.
 | Ground clearance | about 35 mm | 7 |
 | Motor bracket, 3 mm steel | 48 MPa, safety factor 5 | 7 |
 | Floor strip under a bracket | about 25 MPa | 7 |
-| Rover mass without payload | 9.8 kg | 8 |
-| Total mass with 3 kg payload | 12.8 kg | 8 |
+| Rover mass without payload | 10.1 kg | 8 |
+| Total mass with 3 kg payload | 13.1 kg | 8 |
 | Frame tube | 6061 aluminium, 25 × 25 × 2 mm. Safety factor 5.4 | 9 |
 | Tip-over angle | 31° or more with the centre of gravity below 250 mm | 10 |
 
@@ -52,8 +52,8 @@ here.
 | $B$ | Track | about 0.480 m | REQ-MECH-004 |
 | $V_{nom}$ | Nominal battery voltage | 11.1 V | REQ-ELEC-001 |
 
-The calculations use the 15 kg limit, not the expected mass of 12.8 kg, so the
-results carry a margin of about 17 % on load.
+The calculations use the 15 kg limit, not the expected mass of 13.1 kg, so the
+results carry a margin of about 15 % on load.
 
 ### 3.2 Assumptions
 
@@ -293,6 +293,7 @@ be replaced by weighed values.
 | Frame tube, 4.68 m | 2.3 | 0.50 kg/m |
 | Floor plate, 405 × 425 × 2 mm | 0.9 | Aluminium, 2 700 kg/m³ |
 | Motor brackets, straps and fixings | 0.2 | Estimate |
+| Side and end panels | 0.3 | Estimate |
 | Motors, 4 off | 0.8 | 205 g each, supplier data |
 | Wheels: tyres, rims and adapters, 4 off | 0.5 | Estimate |
 | Battery, 3S | 1.2 | Estimate |
@@ -300,12 +301,12 @@ be replaced by weighed values.
 | Upper body, 3D printed | 2.0 | Estimate |
 | Raspberry Pi, lidar, cellular module, sensors, servos | 0.5 | Estimate |
 | Fasteners and brackets for the upper body | 0.3 | Estimate |
-| **Rover without payload** | **9.8** | |
+| **Rover without payload** | **10.1** | |
 | Payload | 3.0 | REQ-SYS-002 |
-| **Total** | **12.8** | Limit 15 kg, target 12 kg |
+| **Total** | **13.1** | Limit 15 kg, target 12 kg |
 
-The total is within the 15 kg limit with 2.2 kg in hand. It is 0.8 kg over the 12 kg
-target. The frame itself is 3.4 kg with its floor and brackets. The printed upper body is
+The total is within the 15 kg limit with 1.9 kg in hand. It is 1.1 kg over the 12 kg
+target. The frame itself is 3.4 kg with its floor and brackets, or 3.7 kg with its panels. The printed upper body is
 the most uncertain item and the best place to save mass: thin walls with ribs, and no
 more enclosed volume than the cargo needs.
 
@@ -384,3 +385,4 @@ whether it could be built. The reasoning behind the frame change is set out in t
 | --- | --- | --- |
 | 1.0 | 2026-12-04 | First issue |
 | 1.1 | 2026-12-06 | Motor mounts changed to bought brackets on the floor between two bottom cross tubes. Track about 480 mm, ground clearance about 35 mm. Bracket, bolt, floor, rivet and post checks added. Mass budget updated from the new cut list. A record of corrections added as section 11 |
+| 1.2 | 2026-12-08 | Side and end panels added to the mass budget |

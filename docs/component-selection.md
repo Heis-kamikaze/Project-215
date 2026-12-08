@@ -4,8 +4,8 @@
 | --- | --- |
 | Project | Departmental Autonomous Delivery Rover |
 | Document | Component Selection Report and Bill of Materials |
-| Revision | 1.2 |
-| Date | 2026-12-06 |
+| Revision | 1.3 |
+| Date | 2026-12-08 |
 | Requirements | [System Requirements Specification](system-requirements.md) |
 | Calculations | [Mechanical Design Calculations](../mechanical/docs/design-calculations.md), [Drivetrain Frame Design](../mechanical/docs/frame-design.md), [Electrical Design and Power Budget](../electrical/docs/electrical-design.md) |
 
@@ -75,6 +75,8 @@ motors are being bought, with no spare.
 | Thread-locking fluid, medium strength | 1 bottle | Added | Motor screws and the hex adapter grub screws |
 | 6061 aluminium square tube, 25 × 25 × 2 mm | one 6 m length | Added | Frame. 4.68 m is used; see the cut list in the Drivetrain Frame Design |
 | Aluminium sheet, 2 mm | 405 × 425 mm | Added | Floor plate |
+| Thin sheet for side and end panels, 1 mm aluminium or 2 mm to 3 mm acrylic | about 0.1 m² | Added | Splash panels, screwed to the frame |
+| Rubber pads or spacers, 5 mm | 6 | Added | Under the battery, the BMS and the bus bars |
 
 ### 4.2 Power
 
@@ -108,7 +110,7 @@ motors are being bought, with no spare.
 | SIMCom A7670E breakout board with GPS | 1 | Kept | Needs a SIM card |
 | LTE antenna and GPS antenna | 1 each | Added | If not supplied with the board |
 | MG996R servo, standard 180° version | 3 | Kept, quantity raised to 3 | Cargo opening and locking mechanisms |
-| Fan for the Raspberry Pi, 5 V | 0 or 1 | Deferred | Not needed for the drivetrain. To be decided with the upper body |
+| Fan and heat sink for the Raspberry Pi, 5 V | 1 | Added | Required. Fed from the computer rail |
 | Emergency stop push button, normally closed | 1 | Added | In the motor driver enable line |
 
 ### 4.4 Wiring and connectors
@@ -138,3 +140,4 @@ motors are being bought, with no spare.
 | 1.0 | 2026-12-04 | First issue |
 | 1.1 | 2026-12-04 | Obstacle and contact sensors, a second ESP32-S3 and the BMS serial adapter added |
 | 1.2 | 2026-12-06 | Welded motor mount plates replaced by bought brackets. Straps, pads, bolts, rivets, threaded inserts and thread-locker added. Tube and floor sizes updated from the new cut list |
+| 1.3 | 2026-12-08 | Fan for the Raspberry Pi made a required item. Splash panels and pads added |

@@ -4,8 +4,8 @@
 | --- | --- |
 | Project | Departmental Autonomous Delivery Rover |
 | Document | System Requirements Specification |
-| Revision | 1.2 |
-| Date | 2026-12-06 |
+| Revision | 1.3 |
+| Date | 2026-12-08 |
 | Phase covered | Semester 1: drivetrain |
 
 ## 1. Purpose and scope
@@ -78,6 +78,7 @@ Each requirement has an identifier and a verification method.
 | REQ-MECH-013 | The rover shall not tip over when stationary on a slope of 20° in any direction at full load. | Analysis, Test |
 | REQ-MECH-014 | The rover has no suspension. Wheel compliance is provided by the tyres only. | Inspection |
 | REQ-MECH-015 | The frame shall provide mountings for a bumper on its front and rear top cross rails. | Inspection |
+| REQ-MECH-016 | The frame shall keep rain, wheel spray and spills off the battery and electronics without being sealed: drain holes in the floor, the battery and bus bars raised 5 mm clear of the floor, and removable side and end panels that leave a 10 mm air gap under the top side rails. | Inspection, Test |
 
 ## 6. Electrical requirements
 
@@ -111,13 +112,15 @@ allowances are included in the mass budget and the power budget now.
 | REQ-RES-001 | The mass budget shall include the upper body, the cargo compartment, the lidar, the Raspberry Pi 4B and the cellular module. |
 | REQ-RES-002 | The power budget and the battery sizing shall include the Raspberry Pi 4B, the lidar, the servos and the cellular module. |
 | REQ-RES-003 | Cable routes shall be provided between the frame and the upper body for power and for motor and encoder signals. |
+| REQ-RES-004 | The battery isolator switch, the emergency stop and the four ultrasonic sensors shall mount on the upper body, where they can be reached and can see out. The frame carries none of them. |
+| REQ-RES-005 | The Raspberry Pi shall have a cooling fan and a heat sink, and the upper body shall have sheltered vents for it. |
 
 ## 8. Open items
 
 | ID | Item | Needed for |
 | --- | --- | --- |
 | OI-02 | Purchase of the drive motors, motor brackets, wheel rims and hex adapters. The brackets are needed before the bottom cross tubes are welded in: their width sets the gap between the two tubes at each axle, and their height sets the ground clearance. The track is to be confirmed on the real parts. | Frame fabrication |
-| OI-03 | Size and mass of the upper body and cargo compartment, the positions of its mounting points on the frame, and whether the Raspberry Pi needs a fan. | Mass budget, frame drawings |
+| OI-03 | Size and mass of the upper body and cargo compartment, the positions of its mounting points on the frame, and the positions on it of the isolator switch, the emergency stop and the ultrasonic sensors. | Mass budget, frame drawings |
 
 ## 9. Changes to requirements, and why
 
@@ -138,3 +141,4 @@ The full account, including the options that were considered and not adopted, is
 | 1.0 | 2026-12-04 | First issue |
 | 1.1 | 2026-12-04 | Obstacle and contact detection added. Second ESP32-S3 added for the ultrasonic sensors and servos. Battery monitoring through the BMS added |
 | 1.2 | 2026-12-06 | Motor mounts changed to bought brackets (REQ-MECH-009). Frame members restated (REQ-MECH-008). Track about 480 mm. Minimum ground clearance changed from 35 mm to 30 mm: the floor plate no longer reaches the front of the frame, so ramps no longer set the limit. A record of requirement changes and their reasons added as section 9 |
+| 1.3 | 2026-12-08 | Protection from water added (REQ-MECH-016). Isolator switch, emergency stop and ultrasonic sensors assigned to the upper body (REQ-RES-004). Fan on the Raspberry Pi made a requirement (REQ-RES-005) |

@@ -4,7 +4,7 @@
 | --- | --- |
 | Project | Departmental Autonomous Delivery Rover |
 | Document | Electrical Design and Power Budget |
-| Revision | 1.1 |
+| Revision | 1.2 |
 | Date | 2026-12-04 |
 | Requirements | [System Requirements Specification](../../docs/system-requirements.md) |
 | Related | [Electrical Block Diagram](block-diagram.md), [Mechanical Design Calculations](../../mechanical/docs/design-calculations.md) |
@@ -40,7 +40,7 @@ The 1.5 h runtime target is met in every case with a 12 Ah battery.
 | Rail | Voltage | Source | Loads | Peak load | Regulator rating |
 | --- | --- | --- | --- | --- | --- |
 | Battery bus | 9.0 V to 12.6 V | Battery, through BMS, isolator and main fuse | 4 × motor driver, and the inputs of all regulators | 37 A | |
-| Computer rail | 5.1 V | XL4015 | Raspberry Pi 4B, lidar (through the Pi's USB port), Pi fan if fitted | 3.2 A | 5 A |
+| Computer rail | 5.1 V | XL4015 | Raspberry Pi 4B, lidar (through the Pi's USB port), Pi fan | 3.2 A | 5 A |
 | Control rail | 5.0 V | MP1584EN | Both ESP32-S3 boards, encoders, IMU, ultrasonic sensors, bumper switches, motor driver logic | 1.2 A | 3 A |
 | Servo rail | 6.0 V | 300 W, 20 A converter | 3 × MG996R servo | 7.5 A | 20 A |
 | Cellular rail | 5.0 V | MP1584EN | A7670E cellular and GPS breakout board | 2.0 A | 3 A |
@@ -59,7 +59,7 @@ drivers, every regulator, the Raspberry Pi and the ESP32 share this common groun
 | Motors: 12 V, 20 A regulator (WG8-40S1220, 240 W) | Removed. Motors run directly from the battery bus | A step-down regulator needs an input above its output. A 3S battery is between 9.0 V and 12.6 V, so it cannot hold a 12 V output. The motor drivers control speed by PWM, and the encoders let the firmware correct for the falling battery voltage |
 | Raspberry Pi: 5 V, 3 A | Kept, on the computer rail at 5.1 V | The Pi reports under-voltage below about 4.65 V, so the rail is set slightly high to allow for cable drop |
 | 2D lidar: 5 V, 5 A | Merged into the computer rail | The lidar draws about 0.3 A and is powered from the Pi's USB port |
-| Cooling fan: 6 V, 2 A | Removed as a rail | The drivetrain needs no fan: the motor drivers and regulators run far below their ratings. If the Raspberry Pi needs a fan, a small 5 V fan of about 0.2 A is fed from the computer rail |
+| Cooling fan: 6 V, 2 A | Removed as a rail | The drivetrain needs no fan: the motor drivers and regulators run far below their ratings. The Raspberry Pi has its own small 5 V fan of about 0.2 A, fed from the computer rail |
 | ESP32: 5 V, 2 A | Kept as the control rail, with the second ESP32-S3 and the sensors added | Each ESP32-S3 peaks at about 0.5 A |
 | Servos: 6 V, 10 A | Kept as planned | Three MG996R servos stall at 2.5 A each, 7.5 A together. The 20 A converter from the original list, no longer needed for the motors, is set to 6.0 V and used here |
 | GSM module: 4 V, 3 A | Kept as a separate rail, set to 5.0 V | The module is a breakout board with its own regulator, which takes 5 V and supplies the module. It draws bursts of up to 2 A |
@@ -77,7 +77,7 @@ regulators and fuses.
 | --- | --- | --- | --- | --- | --- |
 | Raspberry Pi 4B, 4 GB | Computer, 5.1 V | 1.2 A | 3.0 A | 6.0 W | Manufacturer's supply rating, includes USB devices |
 | Lidar, LDROBOT D800 (STL-27L) | Computer, 5.1 V | 0.29 A | Included in the Pi's peak | 1.5 W | Supplier data |
-| Raspberry Pi fan, if fitted | Computer, 5.1 V | 0.2 A | 0.2 A | 1.0 W | Allowance |
+| Raspberry Pi fan | Computer, 5.1 V | 0.2 A | 0.2 A | 1.0 W | Required. The Pi slows itself down at about 80 °C |
 | ESP32-S3, motion controller | Control, 5.0 V | 0.1 A | 0.5 A | 0.5 W | Wi-Fi transmit peak |
 | ESP32-S3, sensor and cargo controller | Control, 5.0 V | 0.1 A | 0.5 A | 0.5 W | Wi-Fi transmit peak |
 | Encoders, 4 off | Control | 0.06 A | 0.08 A | 0.3 W | Estimate |
@@ -223,3 +223,4 @@ adapter. The cellular and GPS board connects to the Pi's serial pins.
 | --- | --- | --- |
 | 1.0 | 2026-12-04 | First issue |
 | 1.1 | 2026-12-04 | Three more ultrasonic sensors, front and rear bumpers and a second ESP32-S3 added. BMS serial link to the Raspberry Pi added. Peak battery current recalculated at full charge |
+| 1.2 | 2026-12-08 | Fan on the Raspberry Pi made a requirement. No change to the power budget, which already allowed for it |

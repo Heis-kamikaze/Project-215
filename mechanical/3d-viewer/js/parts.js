@@ -33,7 +33,7 @@ window.ROVER = {
     { id: 'drive', name: 'Drive' },
     { id: 'power', name: 'Power' },
     { id: 'control', name: 'Motor control' },
-    { id: 'safety', name: 'Sensors and safety' }
+    { id: 'safety', name: 'Bumpers' }
   ],
 
   parts: {
@@ -79,7 +79,7 @@ window.ROVER = {
       material: 'Aluminium sheet, 2 mm',
       size: '405 × 425 mm',
       attach: 'Riveted to the underside of all five bottom cross tubes.',
-      fixing: 'About 45 blind rivets, 4 mm, spaced about 45 mm apart along each tube and set from below. It is not welded, so it does not warp.',
+      fixing: 'About 45 blind rivets, 4 mm, spaced about 45 mm apart along each tube and set from below. It is not welded, so it does not warp. Twelve 6 mm drain holes, in the bays and beside the motors, let out any water that gets in.',
       carries: 'Carries the battery and electronics, about 2.5 kg. Between the two tubes at each axle it also carries the motor brackets.',
       why: 'A wheel pushes its bracket upwards, which presses the floor up against the tubes, so the wheel load does not pull on the rivets. The floor only has to bridge the 55 mm between the two tubes: about 25 MPa in the sheet on a hard bump. Under the battery it spans 85 mm and sags less than 0.1 mm.'
     },
@@ -185,7 +185,7 @@ window.ROVER = {
       material: '3S4P lithium-ion: twelve 18650 cells, 11.1 V, 12 Ah',
       size: 'About 68 × 76 × 58 mm, about 1.2 kg',
       attach: 'Sits on the floor in the bay just ahead of the middle tube, on the centre line.',
-      fixing: 'A hook-and-loop strap around the pack and through two slots in the floor. The middle tube and the inner axle tube stop it sliding.',
+      fixing: 'On two rubber pads that hold it 5 mm clear of the floor, with a hook-and-loop strap around the pack and through two slots in the floor. The middle tube and the inner axle tube stop it sliding.',
       carries: 'It is the heaviest single part, which is why it is on the floor and in the middle.',
       why: 'The bay is 85 mm long and the pack is 68 mm, so it is held front and back by the tubes.',
       confirm: 'Size and cell arrangement, on the pack you build.'
@@ -195,7 +195,7 @@ window.ROVER = {
       material: 'DALY smart BMS, lithium-ion 3S, 12 V, 60 A, common port',
       size: 'About 80 × 61 × 16 mm',
       attach: 'On the floor beside the battery.',
-      fixing: 'Double-sided foam pad or two cable ties. Its heavy leads go to the battery negative and the negative bus bar.',
+      fixing: 'On pads 5 mm clear of the floor, held by two cable ties. Its heavy leads go to the battery negative and the negative bus bar.',
       carries: 'Protects the pack and reports its charge to the Raspberry Pi over a serial link.',
       why: 'Not part of the structure.'
     },
@@ -209,22 +209,12 @@ window.ROVER = {
       why: 'Not part of the structure.',
       confirm: 'Size, on the holder you buy.'
     },
-    isolator: {
-      name: 'Battery isolator switch', group: 'power', qty: 1,
-      material: 'Battery isolator switch, 100 A',
-      size: 'About 50 mm across',
-      attach: 'On the outer face of the right top side rail, between the wheels, facing sideways.',
-      fixing: 'Bolted to a small plate fixed to the rail. It faces outwards because the upper body covers the top of the frame, and it sits between the wheels, which shield it. It may move onto the upper body later.',
-      carries: 'Disconnects the battery from everything. It is in the positive lead between the battery and the main fuse; that lead is not drawn.',
-      why: 'Not part of the structure.',
-      confirm: 'Size and position.'
-    },
     busBar: {
       name: 'Bus bar', group: 'power', qty: 2,
       material: 'M6 power distribution bus bar, five posts, one red and one black',
       size: 'About 96 × 22 mm',
       attach: 'On the floor in the middle of the rear bay, across the frame.',
-      fixing: 'Two screws or rivets through the base into the floor.',
+      fixing: 'Two screws through the base and two 5 mm spacers into the floor, so that it sits clear of any water.',
       carries: 'The red bar feeds every fuse; the black bar is the common return.',
       why: 'Not part of the structure.',
       confirm: 'Size, on the bars you buy.'
@@ -316,26 +306,6 @@ window.ROVER = {
       fixing: 'Two M3 screws into the rail.',
       carries: 'The front pair is wired to one input of the motion controller and the rear pair to another.',
       why: 'Not part of the structure.'
-    },
-    ultrasonic: {
-      name: 'Ultrasonic sensor', group: 'safety', qty: 4,
-      material: 'HC-SR04',
-      size: '45 × 20 × 15 mm',
-      attach: 'On small brackets on the top rails: one facing ahead, one at each front corner and one at the rear.',
-      fixing: 'Two M2 screws through the board into the bracket. Final positions may move to the upper body.',
-      carries: 'Measures the distance to obstacles for the sensor and cargo controller.',
-      why: 'Not part of the structure.',
-      confirm: 'Positions.'
-    },
-    estop: {
-      name: 'Emergency stop', group: 'safety', qty: 1,
-      material: 'Mushroom push button, normally closed',
-      size: 'About 40 mm head',
-      attach: 'On the outer face of the right top side rail, between the wheels, facing sideways.',
-      fixing: 'Panel-mounted on a small bracket fixed to the rail. It faces outwards because the upper body covers the top of the frame. It may move onto the upper body later, where it can be hit from any side.',
-      carries: 'Breaks the enable line to all four motor drivers, whatever the firmware is doing.',
-      why: 'Not part of the structure.',
-      confirm: 'Position.'
     }
   },
 

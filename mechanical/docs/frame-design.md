@@ -4,8 +4,8 @@
 | --- | --- |
 | Project | Departmental Autonomous Delivery Rover |
 | Document | Drivetrain Frame Design |
-| Revision | 1.3 |
-| Date | 2026-12-06 |
+| Revision | 1.4 |
+| Date | 2026-12-08 |
 | Requirements | [System Requirements Specification](../../docs/system-requirements.md) |
 | Calculations | [Mechanical Design Calculations](design-calculations.md) |
 
@@ -247,18 +247,37 @@ can be drilled out and removed.
 | Gap between T4 and T5, and between T1 and T2 | 55 mm long | The motors and their brackets |
 | Top rails, top face | | Upper body |
 | Front and back top cross rails, outer face | | Bumpers |
-| Right top side rail, outer face, between the wheels | | Battery isolator switch and emergency stop, facing sideways |
-| Top rails, at the front corners, the front and the back | | Ultrasonic sensors, facing outwards |
 
 The battery is 68 mm long and sits in the 85 mm front bay, held front and back by the
 tubes. With the battery ahead of the middle tube and the motor drivers behind it, the
 centre of gravity stays near the middle of the wheelbase.
 
-The upper body covers the top of the frame, so nothing that has to be reached is mounted
-facing upwards. The isolator switch and the emergency stop face sideways from the right
-side rail, in the space between the two wheels, where they can be reached with the upper
-body fitted and where the wheels shield them. They may move onto the upper body once it
-is designed.
+The upper body covers the top of the frame and its sides come down over the top side
+rails. Anything that has to be reached or that has to look outwards therefore mounts on
+the upper body, not on the frame: the battery isolator switch, the emergency stop and the
+four ultrasonic sensors. Their positions are set with the upper body design (OI-03).
+
+### 7.1 Protection from water
+
+The frame is open at the sides so that air can pass through it, and it is not sealed.
+These measures keep rain, wheel spray and spills off the battery and electronics without
+closing the frame up.
+
+| Measure | Detail |
+| --- | --- |
+| Drain holes | Twelve 6 mm holes in the floor: two in each side of each bay, and one beside each motor. Drilled before the electronics are fitted |
+| Pads | The battery, the BMS and the bus bars sit on pads or spacers 5 mm clear of the floor. The motor drivers and converters are on standoffs already |
+| Side and end panels | Thin sheet, 1 mm aluminium or 2 mm to 3 mm acrylic, screwed on so that they come off for wiring. Side panels run from the floor to 10 mm below the top side rail and are notched around each motor bracket. End panels stand on the outer bottom cross tubes. They add about 0.3 kg |
+| Air gap | The 10 mm left open above each side panel lets air through. The upper body's side comes down over it, so water runs past |
+
+The frame holds 25 W to 40 W of heat from the motors and electronics. Closed up
+completely it would reach 55 °C to 60 °C inside on a hot day, which is at the limit for
+the battery, so the air gap is not to be sealed. With it, the drivetrain needs no fan.
+The temperature inside is to be checked after a long run in hot weather, using the BMS
+temperature probe taped to the battery.
+
+There is 7 mm between the side of the frame and each tyre. A side panel and the side of
+the upper body take about 3.5 mm of it.
 
 Each bumper is a light strip across the full width, held off the cross rail on two
 springs, with a microswitch behind each end.
@@ -317,7 +336,7 @@ test welds.
    in section 3.3, set the 55 mm gaps with a bracket, tack them, check them, and weld the
    posts to the side rails.
 5. Drill through the floor plate and the bottom wall of each tube together, and rivet the
-   floor on from below.
+   floor on from below. Drill the twelve drain holes.
 6. Stand each bracket in its gap with its face level with the edge of the floor. Mark
    the four holes through the bracket, drill them, and bolt the bracket down.
 7. Fit the motors, pads and straps, then the hex adapters and the wheels.
@@ -346,7 +365,7 @@ Revisions 1.0 and 1.1 of this document described a different frame:
 ### 10.2 What the design review found
 
 The first design was reviewed while it was being modelled in CAD, before any material was
-cut. The review found seven problems.
+cut. The review found eight problems.
 
 | Problem | How it showed up | What it would have meant |
 | --- | --- | --- |
@@ -355,7 +374,8 @@ cut. The review found seven problems.
 | Each motor plate needed a centre hole and six screw holes in exactly the right places, four times over | Planning how to make it: the workshop can cut, weld and rivet reliably, but cannot drill a pattern that accurately | Motors that did not sit square, or screws that would not start |
 | Welding a sheet as thin and as large as the floor distorts it | Planning the welding | A buckled floor |
 | The screws holding each motor could work loose with vibration, since the rover has no suspension | Asking what holds the motor once the rover is driving | A motor coming loose in use. The first design said nothing about it |
-| The isolator switch and the emergency stop faced upwards from the top of the frame | Seeing the frame in 3D with the upper body in mind | Both switches buried under the upper body, out of reach |
+| The isolator switch, the emergency stop and the ultrasonic sensors sat on the top rails | Seeing the frame in 3D with the upper body in mind. Moving the switches to the side of the rail was tried first; sketching the upper body showed that its side covers that rail too | Switches out of reach and sensors blind, buried under the upper body |
+| The open frame left the battery and electronics exposed to rain, wheel spray and spills from the cargo | Asking what covers the open ends | Water on the battery |
 | The document did not make clear how the plate, the motor and the top rail fitted together | Trying to model the mount from the document | A frame built from a guess |
 
 ### 10.3 Why the calculation had not caught it
@@ -396,11 +416,12 @@ caught what the calculation alone had not.
 | Longest unsupported span of floor | 225 mm, at the motors | 85 mm; 55 mm at the motors |
 | Tube used | 3.68 m in 14 pieces | 4.68 m in 20 pieces |
 | Frame mass | 3.26 kg | 3.41 kg |
-| Rover with payload | 12.7 kg | 12.8 kg |
+| Rover with payload | 12.7 kg | 12.8 kg, or 13.1 kg with the splash panels |
 | Ground clearance | 37 mm | about 35 mm, set by the bracket |
 | Track | about 485 mm | about 480 mm |
 | Motor screws and adapter screws | Not addressed | Thread-locked, with paint marks to show movement |
-| Isolator switch and emergency stop | On top of the frame | On the side of the right top rail, facing outwards |
+| Isolator switch, emergency stop and ultrasonic sensors | On top of the frame | On the upper body. They are no longer drawn on the drivetrain |
+| Water | Not addressed | Drain holes, pads under the battery, and screwed-on side and end panels with an air gap |
 | Description of the motor mounting | A table of dimensions | Section 4, with a cross-section, and the 3D viewer |
 
 The change costs about 0.15 kg, 2 mm of ground clearance and six more pieces of tube to
@@ -423,3 +444,4 @@ Two earlier changes belong in the same record. Both were made before revision 1.
 | 1.1 | 2026-12-04 | Bumper mountings added |
 | 1.2 | 2026-12-06 | Motor mounts changed from welded plates to bought brackets. Bottom layer changed to five cross tubes, two at each axle and one in the middle, with ten posts. Floor plate shortened to 405 mm and riveted. Track about 480 mm, ground clearance about 35 mm. Joints, fixings and assembly order added |
 | 1.3 | 2026-12-06 | Isolator switch and emergency stop moved from the top of the frame to the outer face of the right side rail, facing sideways. Design history added as section 10 |
+| 1.4 | 2026-12-08 | Isolator switch, emergency stop and ultrasonic sensors moved to the upper body and removed from the drivetrain layout. Protection from water added: drain holes, pads, and side and end panels with an air gap |
